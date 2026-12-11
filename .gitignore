@@ -1,0 +1,44 @@
+# ---- Secrets: never commit ------------------------------------------------
+.env
+.env.*
+!.env.example
+.auth/
+*.key
+*.pem
+
+# ---- Dependencies ----------------------------------------------------------
+node_modules/
+
+# ---- Test output and reports (regenerated on every run) --------------------
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+allure-results/
+allure-results-*/
+allure-report/
+allure-report-*/
+
+# ---- Build / TypeScript ----------------------------------------------------
+dist/
+*.tsbuildinfo
+
+# ---- Python (test-case sheet generators) -----------------------------------
+__pycache__/
+*.pyc
+.venv/
+
+# ---- Logs ------------------------------------------------------------------
+*.log
+npm-debug.log*
+
+# ---- Office lock files -----------------------------------------------------
+~$*.xlsx
+
+# ---- Local agent / editor / OS files ---------------------------------------
+.agent/
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
