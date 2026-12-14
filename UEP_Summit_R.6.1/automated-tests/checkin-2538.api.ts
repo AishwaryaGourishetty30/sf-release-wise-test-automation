@@ -1,4 +1,4 @@
-import { SalesforceApi, assertSfId } from '../../tests/support/salesforce-api';
+import { SalesforceApi, assertSfId } from '../../common/salesforce-api';
 import { connectOrg } from '../../common/org-session';
 import { ORG } from '../../common/orgs';
 import { UEP2538, type RegStatus } from './test-data-2538';

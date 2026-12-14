@@ -36,7 +36,7 @@ ROWS = [
      'own EVR for each date (2 x 3). The 9 numbers on the page are exactly the 9 registration records (3 host + 6 '
      'guest) in Salesforce, each shown once.', A, STATUS['TC-002'], a('TC-002')),
     ('UEP-1579-TC-003', 'Single date', 'A free single-date registration shows its Event Registration Number',
-     'Functional', 'High', 'R.6.0 fixture freeEventInstanceId (UEP-210 QA free event)',
+     'Functional', 'High', 'R.6.0 fixture freeEventInstanceId (free QA fixture event)',
      '1. Register as a guest on the free event\n2. Complete registration',
      'Confirmation shows "Event Registration Number: EVR-######" = the registration record Name.',
      A, STATUS['TC-003'], a('TC-003')),

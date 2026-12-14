@@ -21,7 +21,6 @@
   "include": [
     "playwright.config.ts",
     "common/**/*.ts",
-    "tests/**/*.ts",
     "UEP_Summit_R.6.0/**/*.ts",
     "UEP_Summit_R.6.1/**/*.ts"
   ]

@@ -1,4 +1,4 @@
-import { SalesforceApi, assertSfId } from '../../tests/support/salesforce-api';
+import { SalesforceApi, assertSfId } from '../../common/salesforce-api';
 import { connectOrg, fixture, messageOf } from './org';
 import { ORG, PREFIX, THROWAWAY_EVENT } from './test-data';
 

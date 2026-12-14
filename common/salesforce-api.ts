@@ -1,7 +1,10 @@
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { request, type APIRequestContext } from '@playwright/test';
-import { ADMIN_STORAGE_STATE } from './env';
+import path from 'node:path';
+
+/** Saved Salesforce browser session (optional fallback login; the R.6 suites log in with the JWT token instead). */
+const ADMIN_STORAGE_STATE = path.join(__dirname, '..', '.auth', 'admin.json');
 
 export interface Auth {
   instanceUrl: string;
@@ -22,9 +25,9 @@ export function assertSfId(id: string): string {
  *
  * Auth, in order of preference:
  *  1. SF_INSTANCE_URL + SF_ACCESS_TOKEN
- *  2. the My Domain `sid` cookie saved by tests/auth.setup.ts after logging in with
+ *  2. the My Domain `sid` cookie saved at .auth/admin.json by an earlier browser login with
  *     SF_USERNAME / SF_PASSWORD (works as a bearer token when the user has "API Enabled")
- *  3. SF_ORG_ALIAS via the Salesforce CLI (same mechanism as the UEP-1495 suite)
+ *  3. SF_ORG_ALIAS via the Salesforce CLI (Salesforce CLI session)
  */
 export class SalesforceApi {
   private constructor(private readonly api: APIRequestContext) {}

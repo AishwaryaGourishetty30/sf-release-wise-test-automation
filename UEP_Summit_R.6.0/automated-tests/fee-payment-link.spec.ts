@@ -8,8 +8,8 @@
  * Checkouts run on the public Engage site as the logged-out site user with Stripe test cards, on the TEST_ORG org's
  * fixtures (test-data.ts); a test whose fixture the org lacks skips:
  *  - dtsInstanceId (Digital Transformation Summit in UEPTest: ticketed, donation) for the single-registration cases,
- *  - multiLevelEventId (UEP-1566 QA multi-level event) for the cart (one Stripe payment, one Payment per level),
- *  - freeEventInstanceId (UEP-210 QA free event) for the zero-fee case,
+ *  - multiLevelEventId (multi-level QA fixture event) for the cart (one Stripe payment, one Payment per level),
+ *  - freeEventInstanceId (free QA fixture event) for the zero-fee case,
  *  - uep2396DeployedAt for the "since the deployment" data checks.
  * Records the tests create are deleted afterwards unless KEEP_TEST_DATA=1.
  *
@@ -21,9 +21,9 @@ import { DtsCheckout, amountOf, tickets } from './checkout.page';
 import { FeePaymentApi, linkedTotals, newEmail, type Fee, type Payment, type Registration } from './fee-payment.api';
 import { LIGHTNING_SKIP, fixture, openLightning, skipUnlessFixtures } from './org';
 import { UEP2396 } from './test-data';
-import { MultiLevelRegistration } from '../../tests/uep-1566/multilevel-registration.page';
-import { LEVELS, money, partyTotal } from '../../tests/uep-1566/multilevel.data';
-import { FreeRegistration } from '../../tests/uep-210/cancellation.page';
+import { MultiLevelRegistration } from '../../common/pages/multilevel-registration.page';
+import { LEVELS, money, partyTotal } from '../../common/pages/multilevel.data';
+import { FreeRegistration } from '../../common/pages/free-registration.page';
 
 /** When UEP-2396 reached the org (UEPTest: first linked payment EvtPay-0485 at 2026-11-06 11:31 UTC). */
 const deployedAt = (): string => {

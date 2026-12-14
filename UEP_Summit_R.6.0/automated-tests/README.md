@@ -12,7 +12,8 @@ folder's `sf-auth.ts` and `org.ts` re-export it. No Salesforce CLI login and no 
 1. `npm ci` and `npx playwright install chromium`
 2. Copy `.env.example` to `.env` and fill in the automation user block (ask the QA lead for the values):
    `SF_UEPTEST_USERNAME`, `SF_UEP_CLIENT_ID`, `SF_SPTEST_USERNAME`, `SF_SPTEST_CLIENT_ID`.
-3. Put the connected app's private key at `.auth/server.key` (git-ignored), or point `SF_JWT_KEY_FILE` at it.
+3. Put the connected app's private key `server.key` in the project folder, next to `.env` (git-ignored), or point
+   `SF_JWT_KEY_FILE` at it.
    In CI, put the key text in the `SF_JWT_KEY` secret instead.
 4. Set `TEST_ENV=ueptest` or `TEST_ENV=sptest` in `.env`.
 
@@ -47,7 +48,6 @@ needs editing.
 ## Safety
 
 - The suites **stop** if the login is in a different org than `TEST_ENV`, or is not CRM Test Automation.
-  The `.env` `SF_ORG_ALIAS` / `BASE_URL` used by the older suites are ignored here.
 - An unknown `TEST_ENV` stops the run before any test starts.
 - Never commit `.env` or the key; both are git-ignored.
 - Throwaway records (`QAR6A …` events, `qa.autotest+…@example.com` registrations, hidden test questions) are
@@ -61,7 +61,7 @@ needs editing.
 When a fixture is blank for an org, the tests that need it **skip** with a message naming the setting. Create the
 missing fixture in that org (this writes to the org), then paste the printed Ids into `test-data.ts`. These scripts
 still use the Salesforce CLI alias from `test-data.ts`; log it in first (for example with
-`sf org login jwt --username <automation user> --client-id <client id> --jwt-key-file .auth/server.key --instance-url https://test.salesforce.com --alias Sptest`):
+`sf org login jwt --username <automation user> --client-id <client id> --jwt-key-file server.key --instance-url https://test.salesforce.com --alias Sptest`):
 
 ```
 npm run r6:fixtures -- sptest questions              # questionsEventId + questionsInstanceId

@@ -1,8 +1,8 @@
 /**
- * UEP-1566 QA multi-level event in UEPTest, created 2026-11-10 with tests/uep-1566/create-qa-event.mjs.
+ * Multi-level QA fixture event in UEPTest (R.6.0 fixture multiLevelEventId), created 2026-11-10 with UEP_Summit_R.6.0/automated-tests/create-multilevel-event.mjs.
  * It is a long-lived fixture: the suite only adds registrations and deletes them again.
  */
-export const EVENT_ID = process.env.UEP1566_EVENT_ID ?? 'a3WVZ000001UF972AG';
+export const EVENT_ID = process.env.R6_MULTILEVEL_EVENT_ID ?? 'a3WVZ000001UF972AG';
 
 export const REGISTRATION_PATH = `events/multi-level-event-registration?eventId=${EVENT_ID}`;
 
@@ -30,7 +30,7 @@ export const MESSAGES = {
   nameEachGuest: 'Enter a name for each guest.',
 } as const;
 
-export const REGISTRANT = { first: 'QA', last: 'Auto1566' } as const;
+export const REGISTRANT = { first: 'QA', last: 'MultiLevel6' } as const;
 export const GUESTS = [
   { first: 'Michael', last: 'Scott' },
   { first: 'Pam', last: 'Beesly' },
@@ -54,5 +54,5 @@ export const partyTotal = (levels: readonly Level[], partySize: number) =>
   levels.reduce((sum, l) => sum + (l.fee + ADDITIONAL_FEE) * partySize, 0);
 
 export function newEmail(): string {
-  return `qa.autotest+uep1566.${Date.now()}@example.com`;
+  return `qa.autotest+r6multi.${Date.now()}@example.com`;
 }

@@ -34,17 +34,27 @@ if errorlevel 1 (
 )
 
 rem ---- .env with the automation user settings ------------------------------------------------
+rem A downloaded or copied .env often arrives as .env.txt or env: use it under the right name.
+for %%F in (".env.txt" "env" "env.txt") do if not exist ".env" if exist %%F (
+  ren %%F ".env"
+  echo Renamed %%~F to .env
+)
 if not exist ".env" (
-  copy /y ".env.example" ".env" >nul
-  echo Created .env from .env.example. Fill in SF_UEP_CLIENT_ID, SF_SPTEST_CLIENT_ID and TEST_ENV
-  echo ^(ask the QA lead^), put the connected app key at .auth\server.key, then run this again.
+  echo No .env settings file in this folder. Put the .env file from the QA lead here, next to run-tests.cmd,
+  echo named exactly .env ^(not .env.txt^), then run this again.
   exit /b 2
 )
 
-rem ---- The connected app key (JWT login). Not checked when .env points elsewhere or holds the key itself.
+rem ---- The connected app key (JWT login): server.key next to this file. Not checked when .env names a key file or
+rem      holds the key itself. A copy saved as server.key.txt is renamed.
+if not exist "server.key" if exist "server.key.txt" (
+  ren "server.key.txt" "server.key"
+  echo Renamed server.key.txt to server.key
+)
 findstr /r /c:"^SF_JWT_KEY_FILE=." /c:"^SF_JWT_KEY=." ".env" >nul 2>nul
-if errorlevel 1 if not exist ".auth\server.key" (
-  echo No connected app key: put server.key at .auth\server.key ^(ask the QA lead^), or set SF_JWT_KEY_FILE in .env.
+if errorlevel 1 if not exist "server.key" if not exist ".auth\server.key" (
+  echo No login key: put the server.key file from the QA lead in this folder, next to run-tests.cmd,
+  echo named exactly server.key ^(not server.key.txt^), then run this again.
   exit /b 2
 )
 

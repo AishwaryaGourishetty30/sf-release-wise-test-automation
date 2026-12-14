@@ -1,11 +1,11 @@
 UEP Summit R.6 automated tests (R.6.0 + R.6.1) - ready-to-run package
 =====================================================================
 
-Everything is filled in: .env (client IDs, automation users, TEST_ENV=ueptest) and the connected app key
-(.auth\server.key). All tests log in to Salesforce as the "CRM Test Automation" user (JWT: no password, no MFA, no
+Everything is filled in: .env holds the client IDs, automation users and TEST_ENV=ueptest; server.key is the
+connected app key. Both go straight into this folder, next to run-tests.cmd. All tests log in to Salesforce as the "CRM Test Automation" user (JWT: no password, no MFA, no
 Salesforce CLI). Every record the tests create, edit or delete is written by that user and deleted after the run.
 
-  !! This folder holds the automation user's credentials (.env and .auth\server.key).
+  !! This folder holds the automation user's credentials (.env and server.key).
   !! Share it only with the QA team over a private channel. Never post it on a public share, e-mail list or repo.
 
 Only requirement: Node.js 22.18 or newer (https://nodejs.org, LTS). Nothing else to install or set up.
@@ -37,9 +37,9 @@ Contents
   common\                       Shared login (CRM Test Automation, JWT) and the runner, used by every release
   UEP_Summit_R.6.0\             R.6.0 automated tests (+ README) and test-case workbooks
   UEP_Summit_R.6.1\             R.6.1 automated tests (+ README) and test-case workbooks
-  tests\...                     Helper pages / data from earlier suites that R.6 reuses (only the files it needs)
+  common\pages\                 Shared page helpers used by R.6.0 and R.6.1
   run-tests.cmd, run-tests.sh   One-command runners
-  .env, .auth\server.key        Login settings and key (filled in)
+  .env, server.key              Login settings and key (from the QA lead; names must be exactly .env and server.key)
   .env.example                  Settings template
   package.json, package-lock.json, playwright.config.ts, tsconfig.json
 

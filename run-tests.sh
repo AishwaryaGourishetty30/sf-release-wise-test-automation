@@ -22,14 +22,20 @@ if ! node -e "process.exit(process.features.typescript ? 0 : 1)" >/dev/null 2>&1
   exit 2
 fi
 
+# A downloaded or copied .env often arrives as .env.txt or env: use it under the right name.
+for f in .env.txt env env.txt; do
+  if [ ! -f .env ] && [ -f "$f" ]; then mv "$f" .env && echo "Renamed $f to .env"; fi
+done
 if [ ! -f .env ]; then
-  cp .env.example .env
-  echo "Created .env from .env.example. Fill in SF_UEP_CLIENT_ID, SF_SPTEST_CLIENT_ID and TEST_ENV (ask the QA lead),"
-  echo "put the connected app key at .auth/server.key, then run this again."
+  echo "No .env settings file in this folder. Put the .env file from the QA lead here, next to run-tests.sh," >&2
+  echo "named exactly .env (not .env.txt), then run this again." >&2
   exit 2
 fi
-if ! grep -Eq '^SF_JWT_KEY(_FILE)?=.' .env && [ ! -f .auth/server.key ]; then
-  echo "No connected app key: put server.key at .auth/server.key (ask the QA lead), or set SF_JWT_KEY_FILE in .env." >&2
+# The connected app key (JWT login): server.key next to this file. A copy saved as server.key.txt is renamed.
+if [ ! -f server.key ] && [ -f server.key.txt ]; then mv server.key.txt server.key && echo "Renamed server.key.txt to server.key"; fi
+if ! grep -Eq '^SF_JWT_KEY(_FILE)?=.' .env && [ ! -f server.key ] && [ ! -f .auth/server.key ]; then
+  echo "No login key: put the server.key file from the QA lead in this folder, next to run-tests.sh," >&2
+  echo "named exactly server.key (not server.key.txt), then run this again." >&2
   exit 2
 fi
 

@@ -89,6 +89,11 @@ const listing = argv.includes('--list');
 
 // Fail fast, before Playwright starts: same checks as common/org-session.ts.
 let runAs = automationUsername(org);
+if (!listing && /^<.*>$/.test(process.env[org.automation.clientIdEnv]?.trim() ?? '')) {
+  console.error('Stopped before running: the .env in this folder is still the blank template (a copy of .env.example). '
+    + 'Replace it with the .env file from the QA lead, named exactly .env, then run again.');
+  process.exit(2);
+}
 if (!listing) {
   try {
     const auth = await jwtLogin(org);

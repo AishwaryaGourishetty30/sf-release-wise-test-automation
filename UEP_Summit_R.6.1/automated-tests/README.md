@@ -66,13 +66,11 @@ don't exist.
 
 1. Install **Node.js 22.18 or newer** (https://nodejs.org). No Java, no Salesforce CLI needed.
 2. Copy the project folder from the share. Use the whole folder, not just `UEP_Summit_R.6.1`: the suites use
-   `common`, `UEP_Summit_R.6.0`, `tests/support` and the root config files.
-3. Run `run-tests.cmd` (or `./run-tests.sh`) once. It creates `.env` from `.env.example` and stops. Fill in
-   `SF_UEP_CLIENT_ID`, `SF_SPTEST_CLIENT_ID` and `TEST_ENV` (ask the QA lead).
-4. Get the connected app key `server.key` from the QA lead and save it as `.auth/server.key` in the project folder,
-   or point `SF_JWT_KEY_FILE` in `.env` at it (absolute, or relative to the project folder). In CI, put the key
-   text in `SF_JWT_KEY` instead.
-5. Run the script again.
+   `common`, `UEP_Summit_R.6.0` and the root config files.
+3. Get `.env` and `server.key` from the QA lead and put both straight into the project folder, next to
+   `run-tests.cmd`, with exactly those names. (A key kept elsewhere: point `SF_JWT_KEY_FILE` in `.env` at it. In CI,
+   put the key text in `SF_JWT_KEY` instead.)
+4. Run `run-tests.cmd` (or `./run-tests.sh`).
 
 ## Sharing the folder
 

@@ -8,7 +8,7 @@
  *
  * Registrations are made on the public Engage site as the logged-out guest:
  *  - multi-level: Joe's free test event FY27 | Winter Alumni Receptions (UEPTest only; the tests skip elsewhere),
- *  - single date, free: the R.6.0 fixture freeEventInstanceId (UEP-210 QA event),
+ *  - single date, free: the R.6.0 fixture freeEventInstanceId (free QA fixture event),
  *  - single date, paid: the R.6.0 checkout fixture dtsInstanceId (Stripe test card).
  * Registrations the suite creates are deleted afterwards unless KEEP_TEST_DATA=1.
  */
@@ -16,8 +16,8 @@ import { expect, test } from '@playwright/test';
 import { DtsCheckout, tickets } from '../../UEP_Summit_R.6.0/automated-tests/checkout.page';
 import { fixture, skipUnlessFixtures } from '../../UEP_Summit_R.6.0/automated-tests/org';
 import { ORG } from '../../common/orgs';
-import { assertSfId } from '../../tests/support/salesforce-api';
-import { FreeRegistration } from '../../tests/uep-210/cancellation.page';
+import { assertSfId } from '../../common/salesforce-api';
+import { FreeRegistration } from '../../common/pages/free-registration.page';
 import { Confirmation1579, numberText } from './uep1579-confirmation.page';
 import { Uep1579Api, newEmail, type Reg1579 } from './uep1579.api';
 import { UEP1579, WINTER, WINTER_DATES } from './test-data-1579';

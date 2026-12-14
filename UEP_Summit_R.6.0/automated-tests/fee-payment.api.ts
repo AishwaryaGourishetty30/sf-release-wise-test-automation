@@ -1,4 +1,4 @@
-import { SalesforceApi, assertSfId } from '../../tests/support/salesforce-api';
+import { SalesforceApi, assertSfId } from '../../common/salesforce-api';
 import { connectOrg } from './org';
 import { ORG, UEP2396 } from './test-data';
 
