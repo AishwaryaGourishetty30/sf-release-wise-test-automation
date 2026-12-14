@@ -12,8 +12,8 @@
  * Pages are opened as the logged-out site visitor. Skips when the org has no External Event field.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { EventListPage } from '../../tests/uep-2614/event-list.page';
-import { EventsPage } from '../../tests/uep-2730/event-format.page';
+import { EventListPage } from '../../common/pages/event-list.page';
+import { EventsPage } from '../../common/pages/event-format.page';
 import { EXTERNAL_LINK, CASES, UI, type DateCase } from './test-data-2665';
 import { ExternalEventsApi, type CreatedDate, type FeedItem } from './uep-2665-external.api';
 

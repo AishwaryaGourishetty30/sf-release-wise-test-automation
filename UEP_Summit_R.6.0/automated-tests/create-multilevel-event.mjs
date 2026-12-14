@@ -1,6 +1,6 @@
-// Creates the UEP-1566 QA multi-level event and its three levels in the org behind SF_ORG_ALIAS (default Ueptest).
+// Creates the R.6.0 multi-level QA fixture event and its three levels in the org behind SF_ORG_ALIAS (default Ueptest).
 // Settings are cloned from a working multi-level event, then trimmed so the wizard is deterministic.
-// Usage: node tests/uep-1566/create-qa-event.mjs   → prints the new ids; put the event id in UEP1566_EVENT_ID.
+// Usage (normally through create-fixtures.mjs): node UEP_Summit_R.6.0/automated-tests/create-multilevel-event.mjs   → prints the new ids; put the event id in multiLevelEventId (test-data.ts).
 import { execSync } from 'node:child_process';
 
 const alias = process.env.SF_ORG_ALIAS ?? 'Ueptest';
@@ -30,10 +30,10 @@ const allocations = Object.fromEntries((await api('GET', `query/?q=${encodeURICo
 )}`)).records.map((a) => [a.Name, a.Id]));
 
 Object.assign(event, {
-  Name: 'FY27 | QA UEP-1566 Multi-Level Guest Fees | Alumni Relations',
-  Event_Name__c: 'QA UEP-1566 Multi-Level Guest Fees',
-  Event_description__c: '<p>QA event for UEP-1566 (guest fees, fee allocation and capacity on a multi-level event). Do not delete.</p>',
-  Event_Short_Listing_Description__c: '<p>QA event for UEP-1566. Do not delete.</p>',
+  Name: 'FY27 | QA R.6 Multi-Level Guest Fees | Alumni Relations',
+  Event_Name__c: 'QA R.6 Multi-Level Guest Fees',
+  Event_description__c: '<p>QA fixture for the R.6 tests (guest fees, fee allocation and capacity on a multi-level event). Do not delete.</p>',
+  Event_Short_Listing_Description__c: '<p>QA fixture for the R.6 tests. Do not delete.</p>',
   Event_Footer__c: null,
   Event_Full_Text__c: '<p>This event is full.</p>',
   Start_Date__c: '2026-12-14',

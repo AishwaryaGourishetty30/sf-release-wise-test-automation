@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { test, type BrowserContext, type Page } from '@playwright/test';
-import { SalesforceApi } from '../tests/support/salesforce-api';
+import { SalesforceApi } from './salesforce-api';
 import { ORG, lightningHost } from './orgs';
 import { automationUsername, jwtLogin, repoPath, singleAccessUrl, whoAmI, type OrgAuth } from './sf-auth';
 

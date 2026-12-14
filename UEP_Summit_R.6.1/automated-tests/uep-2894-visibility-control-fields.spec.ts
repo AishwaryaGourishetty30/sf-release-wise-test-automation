@@ -5,7 +5,7 @@
  * Engage site as a logged-out guest. Skips when the org does not have the fields yet.
  */
 import { expect, test } from '@playwright/test';
-import { EventListPage } from '../../tests/uep-2614/event-list.page';
+import { EventListPage } from '../../common/pages/event-list.page';
 import { PREFIX, newEmail } from '../../UEP_Summit_R.6.0/automated-tests/advancement.api';
 import { skipUnlessFixtures } from '../../UEP_Summit_R.6.0/automated-tests/org';
 import { GuestRegistration } from './registration.page';

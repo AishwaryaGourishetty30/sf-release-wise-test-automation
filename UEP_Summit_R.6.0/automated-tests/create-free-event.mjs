@@ -1,7 +1,7 @@
-// Creates the UEP-210 / UEP-1637 QA cancellation event in the org behind SF_ORG_ALIAS (default Ueptest):
+// Creates the R.6.0 free QA fixture event in the org behind SF_ORG_ALIAS (default Ueptest):
 // a live (Active, future) free single-date event with guests on and two sessions, so a registration produces
 // guest registrations and session appointments that cancellation must cascade to.
-// Usage: node tests/uep-210/create-qa-event.mjs [YYYY-MM-DD]   → prints the ids; put the event id in UEP210_EVENT_ID.
+// Usage (normally through create-fixtures.mjs): node UEP_Summit_R.6.0/automated-tests/create-free-event.mjs [YYYY-MM-DD]   → prints the ids; put the instance id in freeEventInstanceId (test-data.ts).
 import { execSync } from 'node:child_process';
 
 const alias = process.env.SF_ORG_ALIAS ?? 'Ueptest';
@@ -32,10 +32,10 @@ for (const k of Object.keys(event)) {
   if (/^(Event_Fee|Donation_Allocation|Multi_Level)/.test(k)) event[k] = null;
 }
 Object.assign(event, {
-  Name: 'FY27 | QA UEP-210 Registration Cancellation | Alumni Relations',
-  Event_Name__c: 'QA UEP-210 Registration Cancellation',
-  Event_description__c: '<p>QA event for UEP-210 / UEP-1637 (registration cancellation). Do not delete.</p>',
-  Event_Short_Listing_Description__c: '<p>QA event for UEP-210 / UEP-1637. Do not delete.</p>',
+  Name: 'FY27 | QA R.6 Free Registration | Alumni Relations',
+  Event_Name__c: 'QA R.6 Free Registration',
+  Event_description__c: '<p>QA fixture for the R.6 tests (free registration, guests, two sessions). Do not delete.</p>',
+  Event_Short_Listing_Description__c: '<p>QA fixture for the R.6 tests. Do not delete.</p>',
   Event_Footer__c: null,
   Event_Full_Text__c: '<p>This event is full.</p>',
   Event_Status__c: 'Active',

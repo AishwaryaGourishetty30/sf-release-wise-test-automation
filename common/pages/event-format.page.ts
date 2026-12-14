@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { EventListPage } from '../uep-2614/event-list.page';
-import type { Format } from './event-format.data';
+import { EventListPage } from './event-list.page';
+/** Event Format values shown on the public site. */
+export type Format = 'In Person' | 'Hybrid' | 'Online';
 
 /**
  * /engage/events: the same public event list as the home page, plus the filter bar (verified 2026-11-12).

@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import {
   REGISTER_PATH, REGISTRANT, TEXT, cancelPath, myRegistrationPath, type Person, type SessionTitle,
-} from './cancellation.data';
+} from './free-registration.data';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -55,7 +55,7 @@ export class FreeRegistration {
   }
 }
 
-/** events/my-registration?eventInfo=… with the UEP-210 "Cancel My Registration" button. */
+/** events/my-registration?eventInfo=… with the "Cancel My Registration" button. */
 export class MyRegistrationPage {
   readonly cancelButton: Locator;
   readonly confirmPrompt: Locator;

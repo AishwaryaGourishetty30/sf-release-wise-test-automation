@@ -2,6 +2,10 @@
 .env
 .env.*
 !.env.example
+# a downloaded .env that arrived under another name
+env
+env.txt
+.env (*)
 .auth/
 *.key
 *.pem

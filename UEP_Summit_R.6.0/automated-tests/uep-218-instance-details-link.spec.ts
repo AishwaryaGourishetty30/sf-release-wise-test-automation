@@ -5,7 +5,7 @@
  * Permission-set / Marketing Cloud user access is out of scope for this run (user decision 2026-11-17).
  */
 import { expect, test } from '@playwright/test';
-import { EventListPage } from '../../tests/uep-2614/event-list.page';
+import { EventListPage } from '../../common/pages/event-list.page';
 import { AdvancementApi, PREFIX } from './advancement.api';
 import { skipUnlessFixtures } from './org';
 import { ORG, THROWAWAY_EVENT, UEP218 } from './test-data';

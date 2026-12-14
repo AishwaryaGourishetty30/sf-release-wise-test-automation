@@ -58,9 +58,9 @@ export interface Fixtures {
    */
   dtsInstanceId?: string;
   dtsTickets?: { t2: Ticket; t3: Ticket };
-  /** UEP-1566 QA multi-level event (tests/uep-1566/create-qa-event.mjs). Used by uep-2807 TC-006/007. */
+  /** Multi-level QA fixture event (create-multilevel-event.mjs). Used by uep-2807 TC-006/007. */
   multiLevelEventId?: string;
-  /** UEP-210 QA free event instance (tests/uep-210/create-qa-event.mjs). Used by uep-2807 TC-005. */
+  /** Free QA fixture event instance (create-free-event.mjs). Used by uep-2807 TC-005. */
   freeEventInstanceId?: string;
   /** When UEP-2396 (fee → payment link) was deployed to the org, UTC. Used by uep-2807 TC-011 / TC-012. */
   uep2396DeployedAt?: string;
@@ -92,8 +92,8 @@ export const ORGS: Record<OrgKey, OrgProfile> = {
         t2: { name: 'QA R6 Checkout Ticket 2', price: 22 },
         t3: { name: 'QA R6 Checkout Ticket 3', price: 13 },
       },
-      multiLevelEventId: 'a3WVZ000001UF972AG', // FY27 | QA UEP-1566 Multi-Level Guest Fees
-      freeEventInstanceId: 'a3RVZ000000VtZh2AK', // S-000340 Cancellation QA Day (QA UEP-210 event)
+      multiLevelEventId: 'a3WVZ000001UF972AG', // multi-level QA fixture event
+      freeEventInstanceId: 'a3RVZ000000VtZh2AK', // S-000340 free QA fixture event instance
       uep2396DeployedAt: '2026-11-06T11:00:00Z', // first linked payment EvtPay-0485 at 11:31 UTC
     },
   },

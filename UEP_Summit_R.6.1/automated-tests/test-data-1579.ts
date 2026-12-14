@@ -2,7 +2,7 @@
  * UEP-1579 — "Event Registration Number: EVR-######" on the registration confirmation page (Joe's decision 2026-10-10,
  * deployed to UEPTest 2026-11-30, PR #403). Fixture: Joe's free multi-level test event in UEPTest.
  */
-import type { Level } from '../../tests/uep-1566/multilevel.data';
+import type { Level } from '../../common/pages/multilevel.data';
 
 export const UEP1579 = {
   /** Label text in front of the registration's own record number (Summit_Events_Registration__c.Name). */

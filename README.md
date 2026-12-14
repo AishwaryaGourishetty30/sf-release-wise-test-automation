@@ -10,7 +10,7 @@ This project checks the **UEP Summit Events** app (Salesforce and the Engage reg
 
 When you start a run, the tests:
 
-1. Log in to Salesforce with a shared **test robot account** called "CRM Test Automation". Your own login isn't used, and you won't get a password or MFA prompt.
+1. Log in to Salesforce with a shared **test automation user** called "CRM Test Automation". Your own login isn't used, and you won't get a password or MFA prompt.
 2. Create **temporary test records**, such as test events (their names start with `QAR6A`), test people and registrations.
 3. Check that the features of each release work: fields, pages, rules and guest registration on the Engage site.
 4. **Delete all the test records** they created, so the org stays clean.
@@ -53,18 +53,22 @@ git clone https://github.com/AishwaryaGourishetty30/sf-release-wise-test-automat
 
 ### Step 3: Add the two secret files (ask the QA lead)
 
-For security, the login details are **not stored on GitHub**. Ask the **QA lead** for:
+For security, the login details are **not stored on GitHub**. Ask the **QA lead** for two files:
 
-| File | Where to put it |
-|------|-----------------|
-| `.env` (the settings file) | In the main project folder, next to `README.md` |
-| `server.key` (the login key) | In a folder named `.auth` inside the project folder, so the path is `.auth\server.key` |
+| File | What it is |
+|------|------------|
+| `.env` | The settings file |
+| `server.key` | The login key |
+
+1. Put **both** files straight into the main project folder, next to `README.md` and `run-tests.cmd`. Not in a subfolder.
+2. Check the names are exactly `.env` and `server.key`. Downloads often rename them (`.env.txt`, `env`, `.env (1)`, `server.key.txt`). To see the full names in File Explorer, turn on **View → Show → File name extensions** and **Hidden items**.
+3. If either file is already in the folder, replace it.
 
 When you're done, the project folder should contain:
 
 ```
-.auth\server.key
 .env
+server.key
 README.md
 run-tests.cmd
 ...
@@ -145,10 +149,11 @@ Click any test to see its steps. Failed tests include a **screenshot**, and some
 |--------------|------------|
 | `Node.js is not installed` or `'node' is not recognized` | Do [Step 1](#step-1-install-nodejs), then **close and reopen** the terminal |
 | `Node.js 22.18 or newer is needed` | Install the latest **LTS** from nodejs.org, then reopen the terminal |
-| `Created .env from .env.example ...` | The `.env` file was missing. Replace it with the one from the QA lead ([Step 3](#step-3-add-the-two-secret-files-ask-the-qa-lead)) |
-| `No connected app key` | `server.key` is missing or in the wrong place. It must be at `.auth\server.key` |
+| `No .env settings file in this folder` | Put the `.env` file from the QA lead in the project folder ([Step 3](#step-3-add-the-two-secret-files-ask-the-qa-lead)) |
+| `the .env in this folder is still the blank template` | The `.env` in the folder isn't the one from the QA lead. Replace it ([Step 3](#step-3-add-the-two-secret-files-ask-the-qa-lead)) |
+| `No login key` or `no private key` | `server.key` is missing, in a subfolder, or has another name. Put it next to `run-tests.cmd`, named exactly `server.key` ([Step 3](#step-3-add-the-two-secret-files-ask-the-qa-lead)) |
 | `run-tests.cmd is not recognized` | Put `.\` in front: `.\run-tests.cmd ...`. Also check the terminal is in the project folder |
-| `Stopped before running: ...` | The login failed. The message gives the reason. The key may have changed, so ask the QA lead for a new `.env` / `server.key` |
+| `Stopped before running: ...` | The login failed. The message gives the reason. The key may have changed, so ask the QA lead for a new `.env` and `server.key` |
 | `Unknown suite or org` | Check the spelling. Suites: `all`, `r6`, `r6.1`, `r6.1-visibility`, `uep-2115`, `r6.1-bugs`. Orgs: `ueptest`, `sptest` |
 | A test fails once but passes when you run it again | The sandbox was slow. This happens sometimes and isn't a bug |
 
@@ -186,11 +191,11 @@ UEP_Summit_R.6.0/
 UEP_Summit_R.6.1/
    automated-tests/   The R.6.1 automated tests
    test-cases/        R.6.1 test cases (Excel)
-common/               Shared login and the test runner (used by every release)
-tests/                Helper files reused from earlier releases
+common/               Shared login, Salesforce API helper and the test runner
+common/pages/         Shared page helpers used by both releases
 run-tests.cmd         Start the tests on Windows
 run-tests.sh          Start the tests on Mac / Linux
-.env.example          Settings template (the real .env comes from the QA lead)
+.env.example          Settings template (the real .env and server.key come from the QA lead)
 ```
 
 ---

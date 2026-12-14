@@ -1,4 +1,4 @@
-import { assertSfId } from '../../tests/support/salesforce-api';
+import { assertSfId } from '../../common/salesforce-api';
 import { AdvancementApi, messageOf, type DescribeField, type FieldText, type SaveResult } from '../../UEP_Summit_R.6.0/automated-tests/advancement.api';
 import { ORG } from '../../common/orgs';
 

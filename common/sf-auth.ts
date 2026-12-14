@@ -8,8 +8,8 @@
  *   TEST_ENV                ueptest | sptest
  *   SF_UEPTEST_USERNAME     SF_UEP_CLIENT_ID         (UEPTest automation user + connected app)
  *   SF_SPTEST_USERNAME      SF_SPTEST_CLIENT_ID      (SPTest automation user + connected app)
- *   SF_JWT_KEY_FILE         path to the connected app's private key (default .auth/server.key; a relative path is
- *                           read from the repo root), or
+ *   SF_JWT_KEY_FILE         optional path to the connected app's private key (a relative path is read from the repo
+ *                           root). Without it: server.key in the project folder, else .auth/server.key. Or
  *   SF_JWT_KEY              the key itself (PEM text; "\n" escapes allowed), e.g. from a CI secret
  *
  * Only node:* imports and type-only imports, so the runner can load this file through Node's type stripping.
@@ -26,8 +26,10 @@ export interface OrgAuth {
   username: string;
 }
 
-/** Default key location: git-ignored, next to the saved browser sessions. */
-export const DEFAULT_KEY_FILE = '.auth/server.key';
+/** Default key location: server.key in the project folder, next to .env and run-tests.cmd (git-ignored by *.key). */
+export const DEFAULT_KEY_FILE = 'server.key';
+/** Where older setups kept the key; still accepted. */
+const LEGACY_KEY_FILE = '.auth/server.key';
 
 /**
  * Absolute path for a repo-relative path. The repo root is UEP_REPO_ROOT (set by the runner and playwright.config.ts),
@@ -45,15 +47,22 @@ export function automationUsername(org: OrgConnection): string {
 function readPrivateKey(): string {
   const inline = process.env.SF_JWT_KEY?.trim();
   if (inline) return inline.replace(/\\n/g, '\n');
-  const file = process.env.SF_JWT_KEY_FILE?.trim() || DEFAULT_KEY_FILE;
-  const resolved = repoPath(file.replace(/^~(?=$|[\\/])/, process.env.HOME || process.env.USERPROFILE || '~'));
-  if (!existsSync(resolved)) {
+  // SF_JWT_KEY_FILE first (when set), then server.key in the project folder, then the older .auth/server.key. A path
+  // from someone else's .env that does not exist on this machine falls through to the project folder's server.key.
+  const configured = process.env.SF_JWT_KEY_FILE?.trim();
+  const candidates = [
+    ...(configured ? [configured.replace(/^~(?=$|[\\/])/, process.env.HOME || process.env.USERPROFILE || '~')] : []),
+    DEFAULT_KEY_FILE,
+    LEGACY_KEY_FILE,
+  ].map(repoPath);
+  const found = candidates.find((p) => existsSync(p));
+  if (!found) {
     throw new Error(
-      `Automation login: no private key. Put the connected app's server.key at ${repoPath(DEFAULT_KEY_FILE)}, `
-      + `or set SF_JWT_KEY_FILE in .env to its path (looked for ${resolved}), or put the key in SF_JWT_KEY.`,
+      `Automation login: no private key. Put the server.key file from the QA lead in the project folder, next to `
+      + `run-tests.cmd (${repoPath(DEFAULT_KEY_FILE)}), named exactly server.key. Looked for: ${[...new Set(candidates)].join(', ')}.`,
     );
   }
-  return readFileSync(resolved, 'utf8');
+  return readFileSync(found, 'utf8');
 }
 
 const b64url = (data: string | Buffer): string => Buffer.from(data).toString('base64url');

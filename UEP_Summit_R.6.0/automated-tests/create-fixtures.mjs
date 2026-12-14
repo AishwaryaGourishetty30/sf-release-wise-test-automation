@@ -18,11 +18,10 @@ process.emitWarning = (warning, ...rest) => (String(warning).includes('Module ty
 const { resolveOrg } = await import('./test-data.ts');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, '..', '..');
 const SCRIPTS = {
   questions: { file: path.join(here, 'create-questions-event.mjs'), fills: 'questionsEventId (eventId) and questionsInstanceId (instanceId)' },
-  multilevel: { file: path.join(root, 'tests', 'uep-1566', 'create-qa-event.mjs'), fills: 'multiLevelEventId (eventId)' },
-  free: { file: path.join(root, 'tests', 'uep-210', 'create-qa-event.mjs'), fills: 'freeEventInstanceId (the instance id)' },
+  multilevel: { file: path.join(here, 'create-multilevel-event.mjs'), fills: 'multiLevelEventId (eventId)' },
+  free: { file: path.join(here, 'create-free-event.mjs'), fills: 'freeEventInstanceId (the instance id)' },
   checkout: { file: path.join(here, 'create-checkout-event.mjs'), fills: 'dtsInstanceId (instanceId) and dtsTickets', template: 'ticketedTemplateEventId' },
 };
 

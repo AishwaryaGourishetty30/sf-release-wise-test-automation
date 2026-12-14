@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { MultiLevelRegistration } from '../../tests/uep-1566/multilevel-registration.page';
-import type { Level, Person } from '../../tests/uep-1566/multilevel.data';
+import { MultiLevelRegistration } from '../../common/pages/multilevel-registration.page';
+import type { Level, Person } from '../../common/pages/multilevel.data';
 import { UEP1579 } from './test-data-1579';
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

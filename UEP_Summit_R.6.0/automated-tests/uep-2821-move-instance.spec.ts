@@ -4,7 +4,7 @@
  * login); the moved instance's visibility on the Engage events list as a logged-out guest.
  */
 import { expect, test } from '@playwright/test';
-import { EventListPage } from '../../tests/uep-2614/event-list.page';
+import { EventListPage } from '../../common/pages/event-list.page';
 import { AdvancementApi, PREFIX } from './advancement.api';
 import { LIGHTNING_SKIP, openLightning, skipUnlessFixtures } from './org';
 import { UEP2821 } from './test-data';

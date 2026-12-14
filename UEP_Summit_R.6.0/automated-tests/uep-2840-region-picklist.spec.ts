@@ -4,7 +4,7 @@
  * saves on throwaway events; the Region filter on the public events calendar (/engage/events) as a logged-out guest.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { EventListPage } from '../../tests/uep-2614/event-list.page';
+import { EventListPage } from '../../common/pages/event-list.page';
 import { AdvancementApi, PREFIX, dependentValues, type DescribeField } from './advancement.api';
 import { skipUnlessFixtures } from './org';
 import { UEP2840 } from './test-data';
